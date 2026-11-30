@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight 20 — ICAO Level 3 · Possessive Nouns & Pronouns (Part One)</title>
+<style>
+  :root{
+    --navy:#14362a;
+    --navy2:#1a4233;
+    --sky:#3d8b63;
+    --amber:#c9862e;
+    --green:#2b7a4c;
+    --red:#b84444;
+    --purple:#7c5bbf;
+    --ink:#132b20;
+    --paper:#f1f6f2;
+    --card:#ffffff;
+    --muted:#5c7368;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(20,54,42,0.12);
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);}
+  body{min-height:100vh;}
+
+  header.topbar{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--navy2) 100%);
+    color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:50;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  .topbar-inner{max-width:1150px;margin:0 auto;}
+  .badge{
+    display:inline-block;background:var(--sky);color:#fff;font-size:11px;font-weight:700;
+    letter-spacing:1px;padding:5px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:8px;
+  }
+  header.topbar h1{margin:0 0 4px;font-size:clamp(18px,3.6vw,26px);}
+  header.topbar p{margin:0 0 12px;color:#b8d9c5;font-size:13px;}
+
+  nav.phasenav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav.phasenav button{
+    flex:1 1 90px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+    color:#dcefe1;padding:8px 6px;border-radius:10px;font-size:10.5px;font-weight:600;cursor:pointer;
+    transition:.2s;text-align:center;
+  }
+  nav.phasenav button .num{display:block;font-size:9px;font-weight:800;color:var(--amber);letter-spacing:1px;margin-bottom:2px;}
+  nav.phasenav button.active{background:var(--sky);border-color:var(--sky);color:#fff;}
+  nav.phasenav button:hover:not(.active){background:rgba(255,255,255,0.16);}
+
+  .progress-outer{height:6px;background:rgba(255,255,255,0.15);border-radius:6px;margin-top:10px;overflow:hidden;}
+  .progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--sky),var(--amber));transition:width .4s ease;}
+
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 70px;}
+  .phase{display:none;animation:fadeIn .4s ease;}
+  .phase.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .phase-title{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .phase-title .bar{width:5px;height:26px;background:var(--sky);border-radius:3px;}
+  .phase-title h2{margin:0;font-size:clamp(19px,3.2vw,25px);}
+  .phase-sub{color:var(--muted);margin:0 0 22px;font-size:14.5px;max-width:760px;}
+
+  .grammar-tip{
+    background:#e6f2ea;border-left:4px solid var(--sky);border-radius:10px;
+    padding:14px 18px;margin-bottom:20px;font-size:13.5px;color:var(--ink);line-height:1.55;
+  }
+  .grammar-tip strong{display:block;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+  .grammar-tip code{background:#fff;padding:1px 6px;border-radius:4px;color:var(--red);font-weight:700;}
+
+  .word-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;max-height:200px;overflow-y:auto;padding:4px;}
+  .word-dot{
+    width:32px;height:32px;border-radius:50%;background:#d5e7db;color:var(--muted);display:flex;
+    align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;border:2px solid transparent;flex-shrink:0;
+  }
+  .word-dot.active{background:var(--sky);color:#fff;border-color:var(--sky);}
+  .word-dot.done{background:var(--green);color:#fff;}
+  .word-dot.failed{background:var(--red);color:#fff;}
+
+  .stepper-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;max-width:660px;margin:0 auto;
+  }
+  .step-tags{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;}
+  .step-tag{
+    padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px;
+    background:#e2efe7;color:var(--muted);
+  }
+  .step-tag.on{background:var(--sky);color:#fff;}
+
+  .stepper-icon{width:90px;height:90px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#dfeee5,#c8e3d4);border-radius:50%;margin-bottom:18px;font-size:44px;}
+  .stepper-text{font-size:clamp(16px,3vw,24px);font-weight:800;color:var(--navy);margin-bottom:6px;min-height:36px;}
+  .stepper-hint{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;}
+  .stepper-controls{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;justify-content:center;}
+  .stepper-controls .speak-btn{width:48px;height:48px;font-size:20px;}
+  .nav-btn{
+    background:var(--navy);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;
+    cursor:pointer;font-size:13px;transition:.15s;
+  }
+  .nav-btn:hover{background:var(--sky);}
+  .nav-btn.ghost{background:#e2efe7;color:var(--navy);}
+  .nav-btn.ghost:hover{background:#c8e3d4;}
+  .nav-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+  .speak-btn{background:var(--sky);border:none;color:#fff;width:40px;height:40px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:.15s;}
+  .speak-btn:hover{background:var(--navy);}
+  .speak-btn.small{width:30px;height:30px;font-size:13px;}
+  .mic-btn{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:none;font-size:24px;
+    cursor:pointer;box-shadow:0 6px 18px rgba(184,68,68,.30);transition:.15s;}
+  .mic-btn:hover{transform:scale(1.06);}
+  .mic-btn.listening{animation:pulseMic 1s infinite;background:#8f2f2f;}
+  .mic-btn.small{width:44px;height:44px;font-size:18px;box-shadow:0 4px 12px rgba(184,68,68,.3);}
+  @keyframes pulseMic{0%{box-shadow:0 0 0 0 rgba(184,68,68,.55);}70%{box-shadow:0 0 0 20px rgba(184,68,68,0);}100%{box-shadow:0 0 0 0 rgba(184,68,68,0);}}
+
+  .sp-transcript{min-height:24px;font-size:13px;color:var(--muted);font-style:italic;margin:8px 0;}
+  .sp-feedback{font-weight:800;font-size:14px;min-height:22px;}
+  .sp-feedback.ok{color:var(--green);}
+  .sp-feedback.bad{color:var(--red);}
+
+  /* === Step 2 quiz (Fix the Possessive) === */
+  .step-quiz{display:flex;flex-direction:column;gap:10px;width:100%;max-width:500px;margin:6px auto 0;}
+  .quiz-opt{
+    background:#f3f8f5;border:2px solid #cfe2d7;border-radius:12px;
+    padding:12px 16px;font-weight:600;font-size:13.5px;cursor:pointer;
+    color:var(--ink);text-align:left;transition:.15s;font-family:inherit;
+    display:flex;align-items:center;gap:10px;
+  }
+  .quiz-opt:before{content:"◯";color:var(--muted);font-size:16px;font-weight:900;flex-shrink:0;}
+  .quiz-opt:hover{border-color:var(--sky);background:#eaf4ee;}
+  .quiz-opt.correct{background:#d5efde;border-color:var(--green);color:var(--green);animation:pop .3s ease;}
+  .quiz-opt.correct:before{content:"✔";color:var(--green);}
+  .quiz-opt.wrong{background:#fbe0e0;border-color:var(--red);color:var(--red);animation:shake .3s ease;}
+  .quiz-opt.wrong:before{content:"✘";color:var(--red);}
+  .quiz-prompt{
+    font-size:14px;color:var(--muted);font-weight:600;margin-bottom:6px;
+    text-transform:uppercase;letter-spacing:.5px;
+  }
+  .quiz-sentence{
+    font-size:15.5px;font-weight:700;color:var(--navy);margin-bottom:16px;
+    font-style:italic;line-height:1.5;padding:0 8px;
+  }
+
+  .fb-progress{height:10px;background:#d5e7db;border-radius:8px;overflow:hidden;margin-bottom:22px;}
+  .fb-progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--sky),var(--green));transition:.4s;}
+
+  .fb-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:780px;margin:0 auto;}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:6px;}
+  .fb-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .fb-score{font-size:13px;font-weight:800;color:var(--green);}
+  .fb-sentence{font-size:16px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:18px;}
+  .fb-sentence .gap{display:inline-block;min-width:100px;border-bottom:3px solid var(--amber);text-align:center;color:var(--amber);}
+  .fb-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
+  .fb-choice{background:#f3f8f5;border:2px solid #cfe2d7;border-radius:12px;padding:12px;font-weight:700;font-size:13px;
+    cursor:pointer;text-align:center;transition:.15s;}
+  .fb-choice:hover{border-color:var(--sky);}
+  .fb-choice.correct{background:#d5efde;border-color:var(--green);color:#1a4d32;animation:pop .3s ease;}
+  .fb-choice.wrong{background:#fbe0e0;border-color:var(--red);color:#8b2a2a;animation:shake .3s ease;}
+  .fb-feedback{margin-top:16px;font-weight:700;font-size:14px;min-height:20px;}
+  .fb-feedback.ok{color:var(--green);}
+  .fb-feedback.bad{color:var(--red);}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.06);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+  .listen-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 20px;text-align:center;max-width:780px;margin:0 auto;}
+  .listen-count{color:var(--muted);font-size:13px;margin-bottom:6px;font-weight:600;}
+  .context-card{background:#e2efe7;border-left:4px solid var(--sky);border-radius:8px;padding:12px 16px;
+    margin-bottom:18px;text-align:left;font-size:13px;color:var(--navy);font-weight:600;}
+  .context-card strong{color:var(--navy2);display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+  .big-speak{width:76px;height:76px;border-radius:50%;background:var(--navy);color:#fff;border:none;
+    font-size:30px;cursor:pointer;box-shadow:0 6px 18px rgba(20,54,42,.35);transition:.15s;margin:6px 0 16px;}
+  .big-speak:hover{transform:scale(1.06);background:var(--sky);}
+  .big-speak.pulsing{animation:pulse 1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,139,99,.5);}70%{box-shadow:0 0 0 16px rgba(61,139,99,0);}100%{box-shadow:0 0 0 0 rgba(61,139,99,0);}}
+  .listen-prompt{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:14px;min-height:20px;padding:0 10px;}
+  .listen-options{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px;text-align:left;}
+  .listen-opt{background:#f3f8f5;border:2px solid #cfe2d7;border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s;
+    font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:10px;}
+  .listen-opt:before{content:"◯";color:var(--muted);font-size:18px;font-weight:900;flex-shrink:0;}
+  .listen-opt:hover{border-color:var(--sky);}
+  .listen-opt.correct{background:#d5efde;border-color:var(--green);animation:pop .3s ease;}
+  .listen-opt.correct:before{content:"✔";color:var(--green);}
+  .listen-opt.wrong{background:#fbe0e0;border-color:var(--red);animation:shake .3s ease;}
+  .listen-opt.wrong:before{content:"✘";color:var(--red);}
+  .listen-footer{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .score-pill{display:inline-flex;gap:10px;align-items:center;background:#e2efe7;padding:8px 18px;border-radius:20px;font-weight:700;font-size:13px;color:var(--navy);}
+
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .match-item{background:#f3f8f5;border:2px solid #cfe2d7;border-radius:12px;padding:14px 12px;
+    cursor:pointer;transition:.15s;font-weight:600;font-size:12.5px;text-align:center;min-height:56px;display:flex;
+    align-items:center;justify-content:center;line-height:1.35;}
+  .match-item:hover{border-color:var(--sky);}
+  .match-item.selected{background:var(--sky);color:#fff;border-color:var(--sky);}
+  .match-item.matched{background:#d5efde;border-color:var(--green);color:#1a4d32;cursor:default;}
+  .match-item.wrong-match{background:#fbe0e0;border-color:var(--red);color:#8b2a2a;animation:shake .3s ease;}
+  .match-item .m-icon{font-size:16px;margin-right:6px;}
+  .match-pair-status{font-weight:700;font-size:14px;min-height:24px;margin-top:12px;}
+
+  .reading-passage{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px 26px;max-width:820px;margin:0 auto 22px;}
+  .reading-passage h3{margin:0 0 12px;color:var(--navy);font-size:18px;}
+  .reading-passage p{line-height:1.7;font-size:14.5px;margin:0 0 12px;color:var(--ink);}
+  .reading-passage p:last-child{margin-bottom:0;}
+  .reading-passage .hl{background:#d0e8d9;padding:0 4px;border-radius:3px;font-weight:700;color:var(--navy);}
+
+  .sp-wrap{max-width:780px;margin:0 auto;}
+  .sp-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;text-align:center;}
+  .sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+  .sp-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .sp-score{font-size:13px;font-weight:800;color:var(--green);}
+  .sp-target{font-size:clamp(17px,3vw,22px);font-weight:800;color:var(--navy);margin:14px 0 6px;line-height:1.4;}
+  .sp-hint{color:var(--muted);font-size:13px;margin-bottom:16px;}
+  .sp-controls{display:flex;justify-content:center;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+  .sp-next{margin-top:16px;background:var(--navy);color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;display:none;}
+  .sp-next.show{display:inline-block;}
+  .sp-unsupported{background:#fff6e6;color:#8a6300;border-radius:12px;padding:14px;font-size:13px;font-weight:600;margin-top:10px;}
+
+  .final-wrap{max-width:750px;margin:0 auto;text-align:center;}
+  .final-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 24px;}
+  .final-card h3{font-size:24px;color:var(--navy);margin:0 0 4px;}
+  .final-score-big{font-size:48px;font-weight:900;color:var(--sky);margin-bottom:4px;}
+  .final-score-sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .final-breakdown{display:flex;flex-direction:column;gap:12px;text-align:left;margin-bottom:20px;}
+  .fb-row{display:flex;align-items:center;gap:12px;}
+  .fb-row .fb-label{width:140px;font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;}
+  .fb-row .fb-bar-outer{flex:1;height:10px;background:#d5e7db;border-radius:6px;overflow:hidden;}
+  .fb-row .fb-bar-inner{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:6px;}
+  .fb-row .fb-val{width:52px;text-align:right;font-size:12.5px;font-weight:800;color:var(--muted);}
+
+  .failed-words{background:#fbe0e0;border-radius:12px;padding:18px;margin:16px 0;text-align:left;}
+  .failed-words h4{color:var(--red);margin:0 0 8px;font-size:16px;}
+  .failed-words .fw-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0cfcf;font-size:14px;flex-wrap:wrap;gap:6px;}
+  .failed-words .fw-item:last-child{border-bottom:none;}
+  .fw-item .fw-word{font-weight:700;color:var(--navy);}
+  .fw-item .fw-context{color:var(--muted);font-size:13px;flex:1;text-align:left;padding:0 10px;}
+
+  .restart-btn{background:var(--amber);border:none;color:#3a2600;padding:13px 28px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14.5px;margin-top:10px;}
+  .restart-btn.secondary{background:var(--navy);color:#fff;margin-left:10px;}
+
+  footer.bottom{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+  footer.bottom span{color:var(--sky);font-weight:700;}
+
+  @media(max-width:640px){
+    .match-grid{grid-template-columns:1fr;}
+    nav.phasenav{gap:5px;}
+    nav.phasenav button{font-size:9.5px;padding:7px 4px;flex:1 1 70px;}
+    .fb-choices{grid-template-columns:1fr 1fr;}
+    .listen-options{grid-template-columns:1fr;}
+    .final-breakdown .fb-row{flex-wrap:wrap;}
+    .fb-row .fb-label{width:100%;}
+    .failed-words .fw-item{flex-direction:column;align-items:flex-start;}
+    .fw-item .fw-context{padding:0;}
+    .word-dots{max-height:150px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="badge">Aviation English · Flight 20 · ICAO Level 3</span>
+    <h1>Flight 20 — Possessive Nouns &amp; Pronouns</h1>
+    <p>Part One · Everyday Passenger English</p>
+    <nav class="phasenav" id="phaseNav">
+      <button class="phase-btn active" data-phase="1"><span class="num">SECTION 1</span>Core Words</button>
+      <button class="phase-btn" data-phase="2"><span class="num">SECTION 2</span>Match the Pair</button>
+      <button class="phase-btn" data-phase="3"><span class="num">SECTION 3</span>Listen &amp; Choose</button>
+      <button class="phase-btn" data-phase="4"><span class="num">SECTION 4</span>Fill the Blank</button>
+      <button class="phase-btn" data-phase="5"><span class="num">SECTION 5</span>Reading</button>
+      <button class="phase-btn" data-phase="6"><span class="num">SECTION 6</span>Speak</button>
+      <button class="phase-btn" data-phase="7"><span class="num">SECTION 7</span>Review</button>
+    </nav>
+    <div class="progress-outer"><div class="progress-inner" id="topProgress"></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="phase active" id="phase1">
+    <div class="phase-title"><span class="bar"></span><h2>Core Words — 20 Possessive Forms</h2></div>
+    <p class="phase-sub">Learn 20 possessive forms in everyday passenger English. Study the word, fix the possessive form, then practice an example sentence.</p>
+
+    <div class="grammar-tip">
+      <strong>💡 Grammar Focus</strong>
+      <b>Possessive Nouns</b> show ownership with <code>'s</code> (singular) or <code>s'</code> (plural). Irregular plurals like <i>children</i> take <code>'s</code>.
+      <br><b>Possessive Pronouns</b> replace <i>possessive adjective + noun</i>: <i>mine, yours, his, hers, ours, theirs</i>.
+    </div>
+
+    <div class="word-dots" id="wordDots"></div>
+    <div class="stepper-card">
+      <div class="step-tags">
+        <div class="step-tag" id="tag1">1 · Word</div>
+        <div class="step-tag" id="tag2">2 · Fix the Possessive</div>
+        <div class="step-tag" id="tag3">3 · Example</div>
+      </div>
+      <div class="stepper-icon" id="stepIcon">✈️</div>
+      <div class="stepper-hint" id="stepHint">STEP 1 — LEARN THE WORD</div>
+      <div class="stepper-text" id="stepText"></div>
+      <div id="stepQuizWrap"></div>
+      <div class="stepper-controls">
+        <button class="nav-btn ghost" id="prevStepBtn">← Back</button>
+        <button class="speak-btn" id="stepSpeakBtn">🔊</button>
+        <button class="mic-btn small" id="stepMicBtn">🎙️</button>
+        <button class="nav-btn" id="nextStepBtn">Next →</button>
+      </div>
+      <div class="sp-transcript" id="stepTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="stepFeedback">&nbsp;</div>
+      <div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);">
+        ✅ Correct: <span id="wordCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="wordWrong">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase" id="phase2">
+    <div class="phase-title"><span class="bar"></span><h2>Match the Pair — Possessives &amp; Meanings</h2></div>
+    <p class="phase-sub">Match each possessive form with its correct meaning.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="matchProgress"></div></div>
+    <div id="matchArea"></div>
+  </section>
+
+  <section class="phase" id="phase3">
+    <div class="phase-title"><span class="bar"></span><h2>Listen &amp; Choose — Passenger English</h2></div>
+    <p class="phase-sub">Listen to each airport scenario and select the correct interpretation.</p>
+    <div class="listen-panel">
+      <div class="listen-count" id="listenCount">Round 1 of 12</div>
+      <div class="context-card" id="listenContext"></div>
+      <button class="big-speak pulsing" id="bigSpeakBtn">🔊</button>
+      <div class="listen-prompt" id="listenPrompt">&nbsp;</div>
+      <div class="listen-options" id="listenOptions"></div>
+      <div class="listen-footer">
+        <div class="score-pill">✅ Correct: <span id="listenCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="listenWrong">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase" id="phase4">
+    <div class="phase-title"><span class="bar"></span><h2>Fill the Blank — Possessive Forms</h2></div>
+    <p class="phase-sub">Choose the correct possessive form to complete each sentence.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="fbProgress"></div></div>
+    <div id="fbArea"></div>
+  </section>
+
+  <section class="phase" id="phase5">
+    <div class="phase-title"><span class="bar"></span><h2>Reading — A Day at the Airport</h2></div>
+    <p class="phase-sub">Read the passage and answer 5 multiple-choice questions.</p>
+    <div class="reading-passage" id="readingPassage"></div>
+    <div class="fb-progress"><div class="fb-progress-inner" id="readingProgress"></div></div>
+    <div id="readingArea"></div>
+  </section>
+
+  <section class="phase" id="phase6">
+    <div class="phase-title"><span class="bar"></span><h2>Speech Practice — Passenger Phrases</h2></div>
+    <p class="phase-sub">Practice full sentences using possessive nouns and pronouns.</p>
+    <div class="sp-wrap" id="spArea"></div>
+  </section>
+
+  <section class="phase" id="phase7">
+    <div class="phase-title"><span class="bar"></span><h2>Final Review — Flight 20 Results</h2></div>
+    <p class="phase-sub">Review your performance across all sections.</p>
+    <div class="final-wrap" id="finalArea"></div>
+  </section>
+</main>
+
+<footer class="bottom">✈️ Flight 20 · <span>ICAO Level 3 · Possessive Nouns &amp; Pronouns · Part One</span></footer>
+
+<script>
+// ============================================================
+// CORE WORDS — 20 items with `fix` (Fix the Possessive exercise)
+// ============================================================
+const CORE_WORDS = [
+  { icon:'💰', word:"airline's compensation policy",
+    example:"The airline's compensation policy covers long delays over three hours.",
+    fix:{ prompt:"the compensation policy of the airline",
+          correct:"the airline's compensation policy",
+          wrong:["the airlines compensation policy","the airlines' compensation policy"] } },
+  { icon:'✈️', word:"passenger's connecting flight",
+    example:"The passenger's connecting flight was cancelled due to bad weather.",
+    fix:{ prompt:"the connecting flight of the passenger",
+          correct:"the passenger's connecting flight",
+          wrong:["the passengers connecting flight","the passengers' connecting flight"] } },
+  { icon:'🛡️', word:"traveler's insurance coverage",
+    example:"The traveler's insurance coverage includes lost luggage and delays.",
+    fix:{ prompt:"the insurance coverage of the traveler",
+          correct:"the traveler's insurance coverage",
+          wrong:["the travelers insurance coverage","the travelers' insurance coverage"] } },
+  { icon:'🏨', word:"hotel's cancellation policy",
+    example:"The hotel's cancellation policy requires 48 hours' notice.",
+    fix:{ prompt:"the cancellation policy of the hotel",
+          correct:"the hotel's cancellation policy",
+          wrong:["the hotels cancellation policy","the hotels' cancellation policy"] } },
+  { icon:'🛎️', word:"receptionist's assistance",
+    example:"Thanks to the receptionist's assistance, we found the shuttle quickly.",
+    fix:{ prompt:"the assistance of the receptionist",
+          correct:"the receptionist's assistance",
+          wrong:["the receptionists assistance","the receptionists' assistance"] } },
+  { icon:'🗺️', word:"tour guide's recommendation",
+    example:"The tour guide's recommendation was to visit the old town first.",
+    fix:{ prompt:"the recommendation of the tour guide",
+          correct:"the tour guide's recommendation",
+          wrong:["the tour guides recommendation","the tour guides' recommendation"] } },
+  { icon:'🛍️', word:"shop assistant's advice",
+    example:"The shop assistant's advice saved me some money on souvenirs.",
+    fix:{ prompt:"the advice of the shop assistant",
+          correct:"the shop assistant's advice",
+          wrong:["the shop assistants advice","the shop assistants' advice"] } },
+  { icon:'✅', word:"manager's approval",
+    example:"The trip needs the manager's approval before we book the flights.",
+    fix:{ prompt:"the approval of the manager",
+          correct:"the manager's approval",
+          wrong:["the managers approval","the managers' approval"] } },
+  { icon:'⭐', word:"client's feedback",
+    example:"The client's feedback helped the airline improve its service.",
+    fix:{ prompt:"the feedback of the client",
+          correct:"the client's feedback",
+          wrong:["the clients feedback","the clients' feedback"] } },
+  { icon:'💱', word:"bank's exchange rate",
+    example:"The bank's exchange rate was better than the airport's.",
+    fix:{ prompt:"the exchange rate of the bank",
+          correct:"the bank's exchange rate",
+          wrong:["the banks exchange rate","the banks' exchange rate"] } },
+  { icon:'🚕', word:"taxi driver's meter",
+    example:"The taxi driver's meter showed twenty-five dollars to the city center.",
+    fix:{ prompt:"the meter of the taxi driver",
+          correct:"the taxi driver's meter",
+          wrong:["the taxi drivers meter","the taxi drivers' meter"] } },
+  { icon:'😤', word:"passengers' complaints",
+    example:"The passengers' complaints about the delay were taken seriously.",
+    fix:{ prompt:"the complaints of the passengers (plural noun)",
+          correct:"the passengers' complaints",
+          wrong:["the passenger's complaints","the passengers complaints"] } },
+  { icon:'🎠', word:"children's entertainment area",
+    example:"The children's entertainment area is near gate seven.",
+    fix:{ prompt:"the entertainment area of the children (irregular plural)",
+          correct:"the children's entertainment area",
+          wrong:["the childrens entertainment area","the childrens' entertainment area"] } },
+  { icon:'🛒', word:"duty-free shop's products",
+    example:"The duty-free shop's products are tax-free for international travelers.",
+    fix:{ prompt:"the products of the duty-free shop",
+          correct:"the duty-free shop's products",
+          wrong:["the duty-free shops products","the duty-free shops' products"] } },
+  { icon:'👤', word:"mine",
+    example:"This suitcase is mine, not yours.",
+    fix:{ prompt:"This suitcase belongs to me.",
+          correct:"This suitcase is mine.",
+          wrong:["This suitcase is my.","This suitcase is me."] } },
+  { icon:'👉', word:"yours",
+    example:"Is this boarding pass yours? I found it on the floor.",
+    fix:{ prompt:"This boarding pass belongs to you.",
+          correct:"This boarding pass is yours.",
+          wrong:["This boarding pass is your.","This boarding pass is you."] } },
+  { icon:'👨', word:"his",
+    example:"This ticket is his, not mine.",
+    fix:{ prompt:"This ticket belongs to him.",
+          correct:"This ticket is his.",
+          wrong:["This ticket is him.","This ticket is he."] } },
+  { icon:'👩', word:"hers",
+    example:"That suitcase is hers. It has a pink tag.",
+    fix:{ prompt:"That suitcase belongs to her.",
+          correct:"That suitcase is hers.",
+          wrong:["That suitcase is her.","That suitcase is she."] } },
+  { icon:'👥', word:"ours",
+    example:"The seats by the window are ours.",
+    fix:{ prompt:"The seats by the window belong to us.",
+          correct:"The seats by the window are ours.",
+          wrong:["The seats by the window are our.","The seats by the window are us."] } },
+  { icon:'👪', word:"theirs",
+    example:"The upgrade was theirs, not ours.",
+    fix:{ prompt:"The upgrade belongs to them.",
+          correct:"The upgrade is theirs.",
+          wrong:["The upgrade is their.","The upgrade is them."] } }
+];
+
+// ============================================================
+// MATCH PAIRS — 20
+// ============================================================
+const MATCH_PAIRS = [
+  { word:"airline's compensation policy", definition:"the policy that belongs to the airline" },
+  { word:"passenger's connecting flight", definition:"the connecting flight of one passenger" },
+  { word:"traveler's insurance coverage", definition:"the insurance that covers one traveler" },
+  { word:"hotel's cancellation policy", definition:"the policy that belongs to the hotel" },
+  { word:"receptionist's assistance", definition:"the help given by the receptionist" },
+  { word:"tour guide's recommendation", definition:"the advice given by the tour guide" },
+  { word:"shop assistant's advice", definition:"the advice given by the shop assistant" },
+  { word:"manager's approval", definition:"the approval given by the manager" },
+  { word:"client's feedback", definition:"the feedback from one client" },
+  { word:"bank's exchange rate", definition:"the exchange rate of the bank" },
+  { word:"taxi driver's meter", definition:"the meter used by the taxi driver" },
+  { word:"passengers' complaints", definition:"the complaints from many passengers" },
+  { word:"children's entertainment area", definition:"the play area for children" },
+  { word:"duty-free shop's products", definition:"the products sold by the duty-free shop" },
+  { word:"mine", definition:"belongs to me" },
+  { word:"yours", definition:"belongs to you" },
+  { word:"his", definition:"belongs to him" },
+  { word:"hers", definition:"belongs to her" },
+  { word:"ours", definition:"belongs to us" },
+  { word:"theirs", definition:"belongs to them" }
+];
+
+// ============================================================
+// LISTEN & CHOOSE — 12 with correct flag
+// ============================================================
+const LISTEN_POOL = [
+  { context:'AT THE CHECK-IN DESK', prompt:"I'm sorry, this passport is not yours. The photo is not you.",
+    options:[ {text:"The passport is not the passenger's.", correct:true},
+              {text:"The passport is the passenger's.", correct:false},
+              {text:"The passport is in the agent's bag.", correct:false} ]},
+  { context:'AT THE BOARDING GATE', prompt:"Excuse me, is this boarding pass yours? I found it on the floor.",
+    options:[ {text:"The agent found a boarding pass and is asking who owns it.", correct:true},
+              {text:"The agent is selling a boarding pass.", correct:false},
+              {text:"The agent is printing a boarding pass.", correct:false} ]},
+  { context:'AT THE HOTEL RECEPTION', prompt:"The hotel's cancellation policy gives you 48 hours to cancel for free.",
+    options:[ {text:"You can cancel for free within 48 hours.", correct:true},
+              {text:"You must pay if you cancel within 48 hours.", correct:false},
+              {text:"You cannot cancel at all.", correct:false} ]},
+  { context:'AT THE AIRPORT SHOP', prompt:"The shop assistant's advice was to buy the blue souvenir, not the red one.",
+    options:[ {text:"The assistant recommended the blue souvenir.", correct:true},
+              {text:"The assistant recommended the red souvenir.", correct:false},
+              {text:"The assistant sold nothing.", correct:false} ]},
+  { context:'AT THE CURRENCY EXCHANGE', prompt:"The bank's exchange rate is better than the airport's, but the airport is more convenient.",
+    options:[ {text:"The bank gives a better rate.", correct:true},
+              {text:"The airport gives a better rate.", correct:false},
+              {text:"Both rates are equal.", correct:false} ]},
+  { context:'AT THE TAXI STAND', prompt:"Your taxi is the blue one. The taxi driver's meter starts at three dollars.",
+    options:[ {text:"The blue taxi starts at three dollars.", correct:true},
+              {text:"The red taxi starts at three dollars.", correct:false},
+              {text:"All taxis start at thirty dollars.", correct:false} ]},
+  { context:'AT THE DUTY-FREE SHOP', prompt:"The duty-free shop's products are cheaper, but this bag is mine, not theirs.",
+    options:[ {text:"The bag belongs to the speaker.", correct:true},
+              {text:"The bag belongs to the shop.", correct:false},
+              {text:"The bag is free.", correct:false} ]},
+  { context:'AT THE INFORMATION DESK', prompt:"The passengers' complaints have been noted. Their flight is delayed by two hours.",
+    options:[ {text:"The passengers' flight is delayed.", correct:true},
+              {text:"The passengers' flight is cancelled.", correct:false},
+              {text:"The passengers' flight is on time.", correct:false} ]},
+  { context:'AT THE FAMILY AREA', prompt:"The children's entertainment area is on the second floor, near gate twelve.",
+    options:[ {text:"The area is on the second floor.", correct:true},
+              {text:"The area is on the first floor.", correct:false},
+              {text:"The area is closed today.", correct:false} ]},
+  { context:'AT THE TRAVEL AGENCY', prompt:"The travel agent's suggestion was to book a direct flight instead of a connecting one.",
+    options:[ {text:"Book a direct flight.", correct:true},
+              {text:"Book a connecting flight.", correct:false},
+              {text:"Book a hotel room.", correct:false} ]},
+  { context:'AT THE BUSINESS LOUNGE', prompt:"Is this laptop yours or hers? Mine is black and yours is white.",
+    options:[ {text:"The other person's laptop is white.", correct:true},
+              {text:"The other person's laptop is black.", correct:false},
+              {text:"Both laptops are black.", correct:false} ]},
+  { context:'AT THE BAGGAGE CLAIM', prompt:"That suitcase is theirs, not ours. Ours has a green tag.",
+    options:[ {text:"Our suitcase has a green tag.", correct:true},
+              {text:"Their suitcase has a green tag.", correct:false},
+              {text:"Neither suitcase has a tag.", correct:false} ]}
+];
+
+// ============================================================
+// FILL THE BLANK — 15
+// ============================================================
+const FILL_BLANK = [
+  { prefix:"This is not my suitcase.", gap:"_____", suffix:"is the blue one over there.", options:['Mine','My','Me','I'], answer:'Mine' },
+  { prefix:"The", gap:"_____", suffix:"cancellation policy requires 48 hours' notice.", options:["hotel's","hotels","hotel","hotels'"], answer:"hotel's" },
+  { prefix:"Is this boarding pass", gap:"_____", suffix:"? I found it on the floor.", options:['yours','your','you','yourself'], answer:'yours' },
+  { prefix:"The", gap:"_____", suffix:"complaints about the delay were taken seriously.", options:["passengers'","passenger's","passengers","passenger"], answer:"passengers'" },
+  { prefix:"That suitcase is", gap:"_____", suffix:", not ours. It has a red tag.", options:['theirs','their','there',"they're"], answer:'theirs' },
+  { prefix:"The", gap:"_____", suffix:"advice was very helpful for buying souvenirs.", options:["shop assistant's","shop assistants","shop assistant","shop assistants'"], answer:"shop assistant's" },
+  { prefix:"The", gap:"_____", suffix:"compensation policy covers long delays.", options:["airline's","airlines","airline","airlines'"], answer:"airline's" },
+  { prefix:"This passport is", gap:"_____", suffix:". Look, the photo is me.", options:['mine','my','me','I'], answer:'mine' },
+  { prefix:"The", gap:"_____", suffix:"assistance helped us find the shuttle quickly.", options:["receptionist's","receptionists","receptionist","receptionists'"], answer:"receptionist's" },
+  { prefix:"Those seats are", gap:"_____", suffix:", not yours. Yours are by the window.", options:['hers','her','she','herself'], answer:'hers' },
+  { prefix:"The", gap:"_____", suffix:"meter showed twenty-five dollars.", options:["taxi driver's","taxi drivers","taxi driver","taxi drivers'"], answer:"taxi driver's" },
+  { prefix:"The", gap:"_____", suffix:"entertainment area is near gate seven.", options:["children's","childrens","children","childrens'"], answer:"children's" },
+  { prefix:"This laptop is", gap:"_____", suffix:". I bought it last year.", options:['ours','our','us','we'], answer:'ours' },
+  { prefix:"The", gap:"_____", suffix:"feedback helped the airline improve its service.", options:["client's","clients","client","clients'"], answer:"client's" },
+  { prefix:"The", gap:"_____", suffix:"exchange rate was better than the airport's.", options:["bank's","banks","bank","banks'"], answer:"bank's" }
+];
+
+// ============================================================
+// READING
+// ============================================================
+const READING_PASSAGE = `
+<h3>A Day at the Airport</h3>
+<p>Emma arrived at the airport early because her flight was scheduled for 10 a.m. First, she checked the <span class="hl">airline's</span> website to confirm her booking. The <span class="hl">airline's</span> compensation policy promised a voucher if the flight was delayed more than three hours.</p>
+<p>At the check-in counter, the <span class="hl">receptionist's</span> assistance helped Emma find her gate quickly. Then she realized that her boarding pass was missing. "Is this <span class="hl">yours</span>?" a security officer asked, holding up a boarding pass. "Yes, it's <span class="hl">mine</span>!" Emma replied with relief.</p>
+<p>While waiting, Emma listened to the flight attendant's announcement about the new boarding time. The <span class="hl">passengers'</span> complaints about the delay had been taken seriously, and the airline offered free snacks. Emma also met another traveler whose suitcase looked exactly like <span class="hl">hers</span>. "Is that suitcase <span class="hl">yours</span> or <span class="hl">mine</span>?" she laughed. "It's definitely <span class="hl">mine</span>," he said. "<span class="hl">Yours</span> has a red tag."</p>
+<p>By noon, Emma was finally on board. The captain's announcement reassured everyone that the <span class="hl">crew's</span> schedule would allow a safe and comfortable flight.</p>
+`;
+
+const READING_QUESTIONS = [
+  { q:"Why did Emma check the airline's website?",
+    options:[ {text:"To book a new flight", correct:false},
+              {text:"To confirm her booking", correct:true},
+              {text:"To check the weather", correct:false},
+              {text:"To find her luggage", correct:false} ]},
+  { q:"Who helped Emma find her gate?",
+    options:[ {text:"The security officer", correct:false},
+              {text:"The flight attendant", correct:false},
+              {text:"The receptionist", correct:true},
+              {text:"The captain", correct:false} ]},
+  { q:"Whose boarding pass was missing?",
+    options:[ {text:"The security officer's", correct:false},
+              {text:"Emma's", correct:true},
+              {text:"The receptionist's", correct:false},
+              {text:"The captain's", correct:false} ]},
+  { q:"What did the airline offer because of the delay?",
+    options:[ {text:"Free snacks", correct:true},
+              {text:"A hotel room", correct:false},
+              {text:"A new flight", correct:false},
+              {text:"Free luggage", correct:false} ]},
+  { q:"Whose schedule was mentioned in the captain's announcement?",
+    options:[ {text:"The passengers'", correct:false},
+              {text:"The security team's", correct:false},
+              {text:"The crew's", correct:true},
+              {text:"The airline's", correct:false} ]}
+];
+
+// ============================================================
+// SPEECH
+// ============================================================
+const SPEECH_PRACTICE = [
+  "This boarding pass is mine, not yours.",
+  "The airline's compensation policy covers long delays.",
+  "Is this suitcase yours or hers?",
+  "The passengers' complaints were taken seriously.",
+  "Thanks to the receptionist's assistance, we found the shuttle.",
+  "The children's entertainment area is near gate seven.",
+  "Our seats are by the window; theirs are in the middle.",
+  "The taxi driver's meter showed twenty-five dollars.",
+  "This laptop is ours, and that one is theirs.",
+  "The hotel's cancellation policy requires forty-eight hours' notice."
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let wordStatus = {};
+let wordIndex = 0;
+let stepIndex = 1;
+let wordsDone = new Array(CORE_WORDS.length).fill(false);
+
+let matchPairs = [];
+let matchIndex = 0;
+let matchCorrect = 0;
+let matchWrong = 0;
+
+let listenRounds = [];
+let listenIndex = 0;
+let listenCorrect = 0;
+let listenWrong = 0;
+
+let fbIndex = 0;
+let fbScore = 0;
+let fbWrong = 0;
+let fbOptionsCache = [];
+
+let readingIndex = 0;
+let readingCorrect = 0;
+let readingWrong = 0;
+let readingOptionsCache = [];
+
+let spIndex = 0;
+let spScore = 0;
+let spWrong = 0;
+let recognizing = false;
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en'));
+  if(enVoice) u.voice = enVoice;
+  window.speechSynthesis.speak(u);
+}
+window.speechSynthesis && window.speechSynthesis.getVoices();
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function normalize(str){
+  return str.toLowerCase().replace(/[^a-z0-9\s]/g,'').split(/\s+/).filter(Boolean);
+}
+function matchScore(target, heard){
+  const t = normalize(target);
+  const h = new Set(normalize(heard));
+  let hits = 0;
+  t.forEach(w => { if(h.has(w)) hits++; });
+  return t.length ? hits / t.length : 0;
+}
+function playDing(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1320].forEach((freq, i)=>{
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      const start = ctx.currentTime + i*0.09;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.2, start+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start+0.25);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start); osc.stop(start+0.28);
+    });
+  }catch(e){}
+}
+function playBuzz(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.value = 130;
+    const start = ctx.currentTime;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.15, start+0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start+0.35);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start); osc.stop(start+0.38);
+  }catch(e){}
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const phaseBtns = document.querySelectorAll('.phase-btn');
+const phases = document.querySelectorAll('.phase');
+const TOTAL_PHASES = 7;
+
+function goToPhase(n){
+  phases.forEach(p => p.classList.remove('active'));
+  phaseBtns.forEach(b => b.classList.remove('active'));
+  document.getElementById('phase'+n).classList.add('active');
+  document.querySelector(`.phase-btn[data-phase="${n}"]`).classList.add('active');
+  document.getElementById('topProgress').style.width = (n/TOTAL_PHASES*100)+'%';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n == 7) renderFinalReview();
+}
+phaseBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=> goToPhase(parseInt(btn.dataset.phase)));
+});
+
+// ============================================================
+// SECTION 1: CORE WORDS (with Step 2 quiz)
+// ============================================================
+function buildWordDots(){
+  const dots = document.getElementById('wordDots');
+  dots.innerHTML = CORE_WORDS.map((w,i)=>{
+    const status = wordStatus[w.word] || { correct:0, wrong:0 };
+    let cls = 'word-dot';
+    if(i === wordIndex) cls += ' active';
+    if(wordsDone[i]) cls += status.wrong > 0 ? ' failed' : ' done';
+    return `<div class="${cls}" data-i="${i}">${i+1}</div>`;
+  }).join('');
+  dots.querySelectorAll('.word-dot').forEach(d=>{
+    d.addEventListener('click', ()=>{
+      wordIndex = parseInt(d.dataset.i);
+      stepIndex = 1;
+      renderStepper();
+    });
+  });
+  updateWordStats();
+}
+
+function updateWordStats(){
+  let c=0,w=0;
+  CORE_WORDS.forEach((item, i)=>{
+    const status = wordStatus[item.word] || { correct:0, wrong:0 };
+    if(wordsDone[i]){ c += status.correct || 0; w += status.wrong || 0; }
+  });
+  document.getElementById('wordCorrect').textContent = c;
+  document.getElementById('wordWrong').textContent = w;
+}
+
+function renderStepper(){
+  const w = CORE_WORDS[wordIndex];
+  document.getElementById('stepIcon').textContent = w.icon;
+  ['tag1','tag2','tag3'].forEach((id,i)=>{
+    document.getElementById(id).classList.toggle('on', i+1 === stepIndex);
+  });
+
+  const quizWrap = document.getElementById('stepQuizWrap');
+  const stepText = document.getElementById('stepText');
+  const stepHint = document.getElementById('stepHint');
+  const speakBtn = document.getElementById('stepSpeakBtn');
+  const micBtn = document.getElementById('stepMicBtn');
+  const nextBtn = document.getElementById('nextStepBtn');
+
+  // Reset quiz wrap
+  quizWrap.innerHTML = '';
+
+  if(stepIndex === 1){
+    stepHint.textContent = 'STEP 1 — LEARN THE WORD. Listen and repeat.';
+    stepText.style.display = 'block';
+    stepText.textContent = w.word;
+    speakBtn.style.display = 'inline-flex';
+    micBtn.style.display = 'inline-flex';
+    micBtn.onclick = ()=> requestStepMic(w.word, w.word);
+    speakBtn.onclick = ()=> speak(w.word);
+    nextBtn.disabled = false;
+    nextBtn.textContent = 'Next →';
+  } else if(stepIndex === 2){
+    stepHint.textContent = 'STEP 2 — FIX THE POSSESSIVE';
+    stepText.style.display = 'none';
+    speakBtn.style.display = 'none';
+    micBtn.style.display = 'none';
+    nextBtn.disabled = true;
+    nextBtn.textContent = 'Solve first →';
+    renderStep2Quiz(w, quizWrap, nextBtn);
+  } else if(stepIndex === 3){
+    stepHint.textContent = 'STEP 3 — EXAMPLE SENTENCE. Speak it.';
+    stepText.style.display = 'block';
+    stepText.textContent = w.example;
+    speakBtn.style.display = 'inline-flex';
+    micBtn.style.display = 'inline-flex';
+    micBtn.onclick = ()=> requestStepMic(w.example, w.word);
+    speakBtn.onclick = ()=> speak(w.example);
+    nextBtn.disabled = false;
+    nextBtn.textContent = (wordIndex < CORE_WORDS.length - 1) ? 'Next Word →' : 'Finish Section ✓';
+  }
+
+  document.getElementById('prevStepBtn').disabled = (wordIndex===0 && stepIndex===1);
+  document.getElementById('stepTranscript').textContent = '';
+  document.getElementById('stepFeedback').textContent = '';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+
+  buildWordDots();
+
+  if(stepIndex !== 2) speak(stepIndex === 1 ? w.word : w.example);
+}
+
+function renderStep2Quiz(w, wrap, nextBtn){
+  const fix = w.fix;
+  const opts = shuffle([fix.correct, ...fix.wrong]);
+  wrap.innerHTML = `
+    <div class="quiz-prompt">Choose the correct possessive form</div>
+    <div class="quiz-sentence">"${fix.prompt}"</div>
+    <div class="step-quiz" id="quizOptions">
+      ${opts.map(o => `<button class="quiz-opt" data-val="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}
+    </div>
+  `;
+
+  let solved = false;
+  let wrongCounted = false;
+  const btns = wrap.querySelectorAll('.quiz-opt');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      if(solved) return;
+      const val = btn.dataset.val;
+      if(val === fix.correct){
+        solved = true;
+        btn.classList.add('correct');
+        btns.forEach(b=>{ b.style.pointerEvents = 'none'; });
+        const status = wordStatus[w.word] || { correct:0, wrong:0 };
+        status.correct = (status.correct || 0) + 1;
+        wordStatus[w.word] = status;
+        updateWordStats();
+        playDing();
+        nextBtn.disabled = false;
+        nextBtn.textContent = 'Next →';
+        setTimeout(()=>{
+          stepIndex = 3;
+          renderStepper();
+        }, 1200);
+      } else {
+        btn.classList.add('wrong');
+        if(!wrongCounted){
+          const status = wordStatus[w.word] || { correct:0, wrong:0 };
+          status.wrong = (status.wrong || 0) + 1;
+          wordStatus[w.word] = status;
+          wrongCounted = true;
+          updateWordStats();
+        }
+        playBuzz();
+        setTimeout(()=>{
+          btn.classList.remove('wrong');
+        }, 800);
+      }
+    });
+  });
+}
+
+// ============================================================
+// STEP MIC (word / example pronunciation)
+// ============================================================
+let stepRecognizing = false;
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function requestStepMic(target, word){
+  const transcriptEl = document.getElementById('stepTranscript');
+  const feedbackEl = document.getElementById('stepFeedback');
+  transcriptEl.textContent = '';
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'sp-feedback';
+
+  if(!SpeechRecognitionAPI){
+    feedbackEl.textContent = '🎙️ Speech recognition not supported.';
+    feedbackEl.className = 'sp-feedback bad';
+    return;
+  }
+  if(stepRecognizing) return;
+
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true})
+      .then(stream=>{ stream.getTracks().forEach(t=>t.stop()); startStepRecognition(target, word); })
+      .catch(()=>{
+        feedbackEl.textContent = '🎙️ Microphone permission required.';
+        feedbackEl.className = 'sp-feedback bad';
+      });
+  } else {
+    startStepRecognition(target, word);
+  }
+}
+
+function startStepRecognition(target, word){
+  const micBtn = document.getElementById('stepMicBtn');
+  const transcriptEl = document.getElementById('stepTranscript');
+  const feedbackEl = document.getElementById('stepFeedback');
+  const rec = new SpeechRecognitionAPI();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 4;
+
+  stepRecognizing = true;
+  micBtn.classList.add('listening');
+  transcriptEl.textContent = 'Listening...';
+
+  rec.onresult = (event)=>{
+    let bestHeard = event.results[0][0].transcript;
+    let bestScore = matchScore(target, bestHeard);
+    for(let i=1;i<event.results[0].length;i++){
+      const alt = event.results[0][i].transcript;
+      const s = matchScore(target, alt);
+      if(s > bestScore){ bestScore = s; bestHeard = alt; }
+    }
+    transcriptEl.textContent = `You said: "${bestHeard}"`;
+    const status = wordStatus[word] || { correct:0, wrong:0 };
+    if(bestScore >= 0.55){
+      status.correct = (status.correct || 0) + 1;
+      feedbackEl.textContent = '✅ Great! You said it correctly.';
+      feedbackEl.className = 'sp-feedback ok';
+      playDing();
+    } else {
+      status.wrong = (status.wrong || 0) + 1;
+      feedbackEl.textContent = '❌ Try again. Speak clearly.';
+      feedbackEl.className = 'sp-feedback bad';
+      playBuzz();
+    }
+    wordStatus[word] = status;
+    updateWordStats();
+    buildWordDots();
+  };
+  rec.onerror = ()=>{
+    stepRecognizing = false;
+    micBtn.classList.remove('listening');
+    feedbackEl.textContent = '🎙️ Audio error. Try again.';
+    feedbackEl.className = 'sp-feedback bad';
+  };
+  rec.onend = ()=>{
+    stepRecognizing = false;
+    micBtn.classList.remove('listening');
+  };
+  rec.start();
+}
+
+document.getElementById('nextStepBtn').addEventListener('click', ()=>{
+  if(stepIndex < 3){
+    stepIndex++;
+  } else {
+    wordsDone[wordIndex] = true;
+    if(wordIndex < CORE_WORDS.length - 1){
+      wordIndex++;
+      stepIndex = 1;
+    } else {
+      goToPhase(2);
+      return;
+    }
+  }
+  renderStepper();
+});
+document.getElementById('prevStepBtn').addEventListener('click', ()=>{
+  if(stepIndex > 1){ stepIndex--; }
+  else if(wordIndex > 0){ wordIndex--; stepIndex = 3; }
+  renderStepper();
+});
+
+// ============================================================
+// SECTION 2: MATCH
+// ============================================================
+function setupMatch(){
+  matchPairs = shuffle(MATCH_PAIRS.map(p => ({...p, matched: false})));
+  matchIndex = 0; matchCorrect = 0; matchWrong = 0;
+  loadMatchRound();
+}
+
+function loadMatchRound(){
+  const area = document.getElementById('matchArea');
+  const total = MATCH_PAIRS.length;
+  document.getElementById('matchProgress').style.width = (matchIndex/total*100)+'%';
+
+  if(matchIndex >= total){
+    document.getElementById('matchProgress').style.width = '100%';
+    area.innerHTML = `<div class="fb-card" style="text-align:center;">
+      <h3 style="color:var(--green);margin-top:0;">✅ Match the Pair complete!</h3>
+      <p style="color:var(--muted);">✅ Correct: ${matchCorrect} | ❌ Wrong: ${matchWrong}</p>
+    </div>`;
+    return;
+  }
+
+  const start = matchIndex;
+  const end = Math.min(matchIndex + 4, total);
+  const roundPairs = matchPairs.slice(start, end);
+  const remaining = total - end;
+
+  const words = shuffle(roundPairs.map(p => p.word));
+  const defs  = shuffle(roundPairs.map(p => p.definition));
+
+  area.innerHTML = `
+    <div class="fb-card">
+      <div class="fb-top">
+        <div class="fb-num">PAIR ${matchIndex+1}-${end} / ${total}</div>
+        <div class="fb-score">✅ ${matchCorrect} | ❌ ${matchWrong}</div>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Click a possessive form, then click its meaning.</p>
+      <div class="match-grid" id="matchGrid">
+        ${words.map(w => `<div class="match-item word-item" data-type="word" data-value="${w}"><span class="m-icon">📝</span> ${w}</div>`).join('')}
+        ${defs.map(d => `<div class="match-item def-item" data-type="def" data-value="${d}"><span class="m-icon">📖</span> ${d}</div>`).join('')}
+      </div>
+      <div class="match-pair-status" id="matchStatus"></div>
+      ${remaining > 0 ? `<button class="nav-btn" id="matchNextBtn" style="margin-top:16px;">Next round →</button>` : ''}
+    </div>
+  `;
+
+  let selected = null;
+  const status = document.getElementById('matchStatus');
+  const items = document.querySelectorAll('.match-item');
+  let matchedPairs = 0;
+
+  items.forEach(item => {
+    item.addEventListener('click', function(){
+      if(this.classList.contains('matched')) return;
+      if(!selected){ selected = this; this.classList.add('selected'); return; }
+      if(selected === this){ this.classList.remove('selected'); selected = null; return; }
+
+      const type1 = selected.dataset.type, type2 = this.dataset.type;
+      const val1 = selected.dataset.value,  val2 = this.dataset.value;
+
+      if(type1 === type2){ selected.classList.remove('selected'); selected = this; this.classList.add('selected'); return; }
+
+      let word, def;
+      if(type1 === 'word'){ word = val1; def = val2; } else { word = val2; def = val1; }
+      const pair = MATCH_PAIRS.find(p => p.word === word && p.definition === def);
+
+      if(pair){
+        this.classList.add('matched');
+        selected.classList.add('matched');
+        selected.classList.remove('selected');
+        matchCorrect++; matchedPairs++;
+        status.textContent = '✅ Correct! Well done.';
+        status.style.color = 'var(--green)';
+        playDing();
+        selected = null;
+
+        if(matchedPairs === roundPairs.length){
+          status.textContent = `✅ Round complete! (${matchCorrect} correct)`;
+          const nextBtn = document.getElementById('matchNextBtn');
+          if(nextBtn){
+            nextBtn.style.display = 'inline-block';
+            nextBtn.onclick = ()=>{ matchIndex = end; loadMatchRound(); };
+          }
+          if(remaining === 0 && matchIndex + 4 >= total){
+            setTimeout(()=>{ matchIndex = total; loadMatchRound(); }, 1500);
+          }
+        }
+      } else {
+        this.classList.add('wrong-match');
+        selected.classList.add('wrong-match');
+        matchWrong++;
+        status.textContent = '❌ Incorrect. Try again.';
+        status.style.color = 'var(--red)';
+        playBuzz();
+        setTimeout(()=>{
+          this.classList.remove('wrong-match');
+          selected.classList.remove('wrong-match');
+          selected.classList.remove('selected');
+          selected = null;
+        }, 600);
+      }
+    });
+  });
+
+  if(remaining === 0){
+    const nextBtn = document.getElementById('matchNextBtn');
+    if(nextBtn){
+      nextBtn.textContent = 'Complete section ✓';
+      nextBtn.onclick = ()=>{ matchIndex = total; loadMatchRound(); setTimeout(()=> goToPhase(3), 500); };
+    }
+  }
+}
+
+// ============================================================
+// SECTION 3: LISTEN
+// ============================================================
+function setupListening(){
+  listenRounds = shuffle(LISTEN_POOL);
+  listenIndex = 0; listenCorrect = 0; listenWrong = 0;
+  document.getElementById('listenCorrect').textContent = '0';
+  document.getElementById('listenWrong').textContent = '0';
+  loadListenRound();
+}
+
+function loadListenRound(){
+  if(listenIndex >= listenRounds.length){
+    document.getElementById('listenCount').textContent = 'Section complete!';
+    document.getElementById('bigSpeakBtn').classList.remove('pulsing');
+    document.getElementById('listenContext').style.display = 'none';
+    document.getElementById('listenPrompt').style.display = 'none';
+    document.getElementById('listenOptions').innerHTML = `<div style="font-weight:700;color:var(--green);padding:14px;text-align:center;">
+      ✅ Listen & Choose complete! Correct: ${listenCorrect} | Wrong: ${listenWrong}</div>`;
+    return;
+  }
+  const round = listenRounds[listenIndex];
+  document.getElementById('listenCount').textContent = `Round ${listenIndex+1} of ${listenRounds.length}`;
+  document.getElementById('bigSpeakBtn').classList.add('pulsing');
+  const contextEl = document.getElementById('listenContext');
+  contextEl.style.display = 'block';
+  contextEl.innerHTML = `<strong>${round.context}</strong>`;
+  const promptEl = document.getElementById('listenPrompt');
+  promptEl.style.display = 'block';
+  promptEl.textContent = `"${round.prompt}"`;
+
+  const shuffledOpts = shuffle(round.options);
+  const optWrap = document.getElementById('listenOptions');
+  optWrap.innerHTML = shuffledOpts.map(o => `
+    <div class="listen-opt" data-text="${o.text}" data-correct="${o.correct}">
+      <span>${o.text}</span>
+    </div>
+  `).join('');
+
+  optWrap.querySelectorAll('.listen-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const isCorrect = opt.dataset.correct === 'true';
+      if(isCorrect){
+        optWrap.querySelectorAll('.listen-opt').forEach(o=>{
+          o.style.pointerEvents='none';
+          if(o.dataset.correct === 'true') o.classList.add('correct');
+        });
+        listenCorrect++;
+        document.getElementById('listenCorrect').textContent = listenCorrect;
+        playDing();
+        document.getElementById('bigSpeakBtn').classList.remove('pulsing');
+        setTimeout(()=>{ listenIndex++; loadListenRound(); }, 1300);
+      } else {
+        opt.classList.add('wrong');
+        listenWrong++;
+        document.getElementById('listenWrong').textContent = listenWrong;
+        playBuzz();
+        setTimeout(()=>{ opt.classList.remove('wrong'); }, 500);
+      }
+    });
+  });
+
+  document.getElementById('bigSpeakBtn').onclick = ()=> speak(round.prompt);
+  setTimeout(()=> speak(round.prompt), 400);
+}
+
+// ============================================================
+// SECTION 4: FILL
+// ============================================================
+function setupFillBlank(){
+  fbIndex = 0; fbScore = 0; fbWrong = 0;
+  fbOptionsCache = FILL_BLANK.map(q => shuffle(q.options));
+  loadFillBlank();
+}
+
+function loadFillBlank(){
+  const area = document.getElementById('fbArea');
+  document.getElementById('fbProgress').style.width = (fbIndex/FILL_BLANK.length*100)+'%';
+  if(fbIndex >= FILL_BLANK.length){
+    document.getElementById('fbProgress').style.width = '100%';
+    area.innerHTML = `<div class="fb-card" style="text-align:center;">
+      <h3 style="color:var(--green);margin-top:0;">✅ Fill in the Blank complete!</h3>
+      <p style="color:var(--muted);">Correct: ${fbScore} | Wrong: ${fbWrong}</p>
+    </div>`;
+    return;
+  }
+  const q = FILL_BLANK[fbIndex];
+  const opts = fbOptionsCache[fbIndex];
+  area.innerHTML = `
+    <div class="fb-card">
+      <div class="fb-top">
+        <div class="fb-num">QUESTION ${fbIndex+1} / ${FILL_BLANK.length}</div>
+        <div class="fb-score">✅ ${fbScore} | ❌ ${fbWrong}</div>
+      </div>
+      <div class="fb-sentence">
+        ${q.prefix} <span class="gap">${q.gap}</span> ${q.suffix}
+        <button class="speak-btn small" id="fbSpeak" style="margin-left:6px;">🔊</button>
+      </div>
+      <div class="fb-choices" id="fbChoices">
+        ${opts.map(op => `<div class="fb-choice" data-val="${op}">${op}</div>`).join('')}
+      </div>
+      <div class="fb-feedback" id="fbFeedback"></div>
+    </div>
+  `;
+  document.getElementById('fbSpeak').addEventListener('click', ()=>{
+    speak(`${q.prefix} ${q.answer} ${q.suffix}`);
+  });
+  const choices = document.querySelectorAll('#fbChoices .fb-choice');
+  let solved = false;
+  choices.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      if(solved) return;
+      const val = c.dataset.val;
+      const feedback = document.getElementById('fbFeedback');
+      if(val === q.answer){
+        solved = true;
+        c.classList.add('correct');
+        choices.forEach(cc=>{ cc.style.pointerEvents = 'none'; });
+        fbScore++;
+        feedback.textContent = '✅ Correct! Well done.';
+        feedback.className = 'fb-feedback ok';
+        playDing();
+        speak(`${q.prefix} ${q.answer} ${q.suffix}`);
+        setTimeout(()=>{ fbIndex++; loadFillBlank(); }, 1200);
+      } else {
+        c.classList.add('wrong');
+        fbWrong++;
+        feedback.textContent = '❌ Incorrect. Try again.';
+        feedback.className = 'fb-feedback bad';
+        playBuzz();
+        setTimeout(()=>{ c.classList.remove('wrong'); }, 500);
+      }
+    });
+  });
+}
+
+// ============================================================
+// SECTION 5: READING
+// ============================================================
+function setupReading(){
+  document.getElementById('readingPassage').innerHTML = READING_PASSAGE;
+  readingIndex = 0; readingCorrect = 0; readingWrong = 0;
+  readingOptionsCache = READING_QUESTIONS.map(q => shuffle(q.options));
+  loadReadingQuestion();
+}
+
+function loadReadingQuestion(){
+  const area = document.getElementById('readingArea');
+  document.getElementById('readingProgress').style.width = (readingIndex/READING_QUESTIONS.length*100)+'%';
+  if(readingIndex >= READING_QUESTIONS.length){
+    document.getElementById('readingProgress').style.width = '100%';
+    area.innerHTML = `<div class="fb-card" style="text-align:center;">
+      <h3 style="color:var(--green);margin-top:0;">✅ Reading complete!</h3>
+      <p style="color:var(--muted);">Correct: ${readingCorrect} | Wrong: ${readingWrong}</p>
+    </div>`;
+    return;
+  }
+  const q = READING_QUESTIONS[readingIndex];
+  const opts = readingOptionsCache[readingIndex];
+  area.innerHTML = `
+    <div class="fb-card">
+      <div class="fb-top">
+        <div class="fb-num">QUESTION ${readingIndex+1} / ${READING_QUESTIONS.length}</div>
+        <div class="fb-score">✅ ${readingCorrect} | ❌ ${readingWrong}</div>
+      </div>
+      <div class="fb-sentence" style="font-size:16px;margin-bottom:16px;">${q.q}</div>
+      <div class="fb-choices" style="grid-template-columns:1fr;" id="readingChoices">
+        ${opts.map((o,i) => `<div class="fb-choice" data-idx="${i}" data-correct="${o.correct}" style="text-align:left;padding:14px 16px;">${o.text}</div>`).join('')}
+      </div>
+      <div class="fb-feedback" id="readingFeedback"></div>
+    </div>
+  `;
+  const choices = document.querySelectorAll('#readingChoices .fb-choice');
+  let solved = false;
+  choices.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      if(solved) return;
+      const isCorrect = c.dataset.correct === 'true';
+      const feedback = document.getElementById('readingFeedback');
+      if(isCorrect){
+        solved = true;
+        c.classList.add('correct');
+        choices.forEach(cc=>{ cc.style.pointerEvents = 'none'; });
+        readingCorrect++;
+        feedback.textContent = '✅ Correct!';
+        feedback.className = 'fb-feedback ok';
+        playDing();
+        setTimeout(()=>{ readingIndex++; loadReadingQuestion(); }, 1200);
+      } else {
+        c.classList.add('wrong');
+        readingWrong++;
+        feedback.textContent = '❌ Incorrect. Try again.';
+        feedback.className = 'fb-feedback bad';
+        playBuzz();
+        setTimeout(()=>{ c.classList.remove('wrong'); }, 500);
+      }
+    });
+  });
+}
+
+// ============================================================
+// SECTION 6: SPEECH
+// ============================================================
+function setupSpeech(){
+  spIndex = 0; spScore = 0; spWrong = 0;
+  loadSpeechItem();
+}
+
+function loadSpeechItem(){
+  const area = document.getElementById('spArea');
+  if(spIndex >= SPEECH_PRACTICE.length){
+    area.innerHTML = `<div class="sp-card">
+      <h3 style="color:var(--green);margin-top:0;">🎙️ Speech Practice complete!</h3>
+      <p style="color:var(--muted);">Correct: ${spScore} | Wrong: ${spWrong}</p>
+    </div>`;
+    return;
+  }
+  const target = SPEECH_PRACTICE[spIndex];
+  area.innerHTML = `
+    <div class="sp-card">
+      <div class="sp-top">
+        <div class="sp-num">PHRASE ${spIndex+1} / ${SPEECH_PRACTICE.length}</div>
+        <div class="sp-score">✅ ${spScore} | ❌ ${spWrong}</div>
+      </div>
+      <button class="speak-btn" id="spListenBtn" style="margin:0 auto;">🔊</button>
+      <div class="sp-target">${target}</div>
+      <div class="sp-hint">Press the microphone and speak the sentence clearly.</div>
+      <div class="sp-controls"><button class="mic-btn" id="micBtn">🎙️</button></div>
+      <div class="sp-transcript" id="spTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="spFeedback">&nbsp;</div>
+      <button class="sp-next" id="spNextBtn">Next →</button>
+      <div id="spUnsupported"></div>
+    </div>
+  `;
+  document.getElementById('spListenBtn').addEventListener('click', ()=> speak(target));
+  if(!SpeechRecognitionAPI){
+    document.getElementById('spUnsupported').innerHTML = `<div class="sp-unsupported">
+      🎙️ Speech recognition not supported. Try Google Chrome.</div>`;
+    document.getElementById('micBtn').disabled = true;
+    document.getElementById('spNextBtn').classList.add('show');
+    document.getElementById('spNextBtn').onclick = ()=>{ spIndex++; loadSpeechItem(); };
+    return;
+  }
+  const micBtn = document.getElementById('micBtn');
+  micBtn.addEventListener('click', ()=>{ if(!recognizing) requestSpMic(target); });
+}
+
+function requestSpMic(target){
+  const box = document.getElementById('spUnsupported');
+  if(box) box.innerHTML = '';
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true})
+      .then(stream=>{ stream.getTracks().forEach(t=>t.stop()); startSpRecognition(target); })
+      .catch(()=>{
+        if(box) box.innerHTML = `<div class="sp-unsupported">🎙️ Microphone access blocked. Enable permissions and try again.</div>`;
+      });
+  } else {
+    startSpRecognition(target);
+  }
+}
+
+function startSpRecognition(target){
+  const micBtn = document.getElementById('micBtn');
+  const transcriptEl = document.getElementById('spTranscript');
+  const feedbackEl = document.getElementById('spFeedback');
+  const rec = new SpeechRecognitionAPI();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 4;
+  recognizing = true;
+  micBtn.classList.add('listening');
+  transcriptEl.textContent = 'Listening...';
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'sp-feedback';
+
+  rec.onresult = (event)=>{
+    let bestHeard = event.results[0][0].transcript;
+    let bestScore = matchScore(target, bestHeard);
+    for(let i=1;i<event.results[0].length;i++){
+      const alt = event.results[0][i].transcript;
+      const s = matchScore(target, alt);
+      if(s > bestScore){ bestScore = s; bestHeard = alt; }
+    }
+    transcriptEl.textContent = `You said: "${bestHeard}"`;
+    if(bestScore >= 0.5){
+      spScore++;
+      feedbackEl.textContent = '✅ Great! Clear transmission.';
+      feedbackEl.className = 'sp-feedback ok';
+      playDing();
+    } else {
+      spWrong++;
+      feedbackEl.textContent = '❌ Try again. Listen and repeat clearly.';
+      feedbackEl.className = 'sp-feedback bad';
+      playBuzz();
+    }
+    document.getElementById('spNextBtn').classList.add('show');
+    document.getElementById('spNextBtn').onclick = ()=>{ spIndex++; loadSpeechItem(); };
+  };
+  rec.onerror = ()=>{
+    recognizing = false;
+    micBtn.classList.remove('listening');
+    const box = document.getElementById('spUnsupported');
+    if(box) box.innerHTML = `<div class="sp-unsupported">🎙️ Audio error. Please try again.</div>`;
+  };
+  rec.onend = ()=>{
+    recognizing = false;
+    micBtn.classList.remove('listening');
+  };
+  rec.start();
+}
+
+// ============================================================
+// SECTION 7: REVIEW
+// ============================================================
+function renderFinalReview(){
+  let totalCorrect = 0, totalWrong = 0;
+  let failedWordsList = [];
+
+  CORE_WORDS.forEach((item, i)=>{
+    const status = wordStatus[item.word] || { correct:0, wrong:0 };
+    if(wordsDone[i]){
+      totalCorrect += status.correct || 0;
+      totalWrong += status.wrong || 0;
+      if(status.wrong > 0){
+        failedWordsList.push({ word: item.word, example: item.example, wrong: status.wrong });
+      }
+    }
+  });
+
+  const otherCorrect = (matchCorrect||0)+(listenCorrect||0)+(fbScore||0)+(readingCorrect||0)+(spScore||0);
+  const otherWrong   = (matchWrong||0)+(listenWrong||0)+(fbWrong||0)+(readingWrong||0)+(spWrong||0);
+  totalCorrect += otherCorrect;
+  totalWrong   += otherWrong;
+
+  const total = totalCorrect + totalWrong;
+  const pct = total > 0 ? Math.round((totalCorrect/total)*100) : 0;
+
+  let medal = '🥉', label = 'Keep practicing Flight 20!';
+  if(pct >= 80){ medal = '🥇'; label = 'Excellent! Flight 20 Mastery!'; }
+  else if(pct >= 60){ medal = '🥈'; label = 'Good job! Keep improving!'; }
+
+  const sectionData = [
+    { label:'Core Words',     val: (totalCorrect - otherCorrect), max: CORE_WORDS.length },
+    { label:'Match the Pair', val: matchCorrect||0,   max: MATCH_PAIRS.length },
+    { label:'Listen & Choose',val: listenCorrect||0,  max: LISTEN_POOL.length },
+    { label:'Fill the Blank', val: fbScore||0,        max: FILL_BLANK.length },
+    { label:'Reading',        val: readingCorrect||0, max: READING_QUESTIONS.length },
+    { label:'Speech Practice',val: spScore||0,        max: SPEECH_PRACTICE.length }
+  ];
+
+  let failedHTML = '';
+  if(failedWordsList.length > 0){
+    failedHTML = `
+      <div class="failed-words">
+        <h4>🔴 Words you missed (${failedWordsList.length})</h4>
+        ${failedWordsList.map(fw => `
+          <div class="fw-item">
+            <span class="fw-word">${fw.word}</span>
+            <span class="fw-context">${fw.example}</span>
+            <span style="color:var(--red);font-weight:700;">❌ ${fw.wrong}</span>
+          </div>
+        `).join('')}
+        <button class="restart-btn secondary" id="retryFailedBtn" style="margin-top:12px;">🔄 Review misses only</button>
+      </div>
+    `;
+  }
+
+  document.getElementById('finalArea').innerHTML = `
+    <div class="final-card">
+      <div style="font-size:64px;">${medal}</div>
+      <h3>Flight 20 — Complete!</h3>
+      <div style="font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:1px;font-size:13px;margin-bottom:12px;">${label}</div>
+      <div class="final-score-big">${pct}%</div>
+      <div class="final-score-sub">✅ ${totalCorrect} correct · ❌ ${totalWrong} wrong</div>
+      <div class="final-breakdown">
+        ${sectionData.map(r => `
+          <div class="fb-row">
+            <div class="fb-label">${r.label}</div>
+            <div class="fb-bar-outer"><div class="fb-bar-inner" style="width:${r.max > 0 ? (r.val/r.max*100) : 0}%;"></div></div>
+            <div class="fb-val">${r.val}/${r.max}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${failedHTML}
+      <button class="restart-btn" id="restartAllBtn">✈️ Restart Flight 20</button>
+    </div>
+  `;
+
+  document.getElementById('restartAllBtn').addEventListener('click', resetAll);
+  const retryBtn = document.getElementById('retryFailedBtn');
+  if(retryBtn) retryBtn.addEventListener('click', retryFailedWords);
+}
+
+function resetAll(){
+  wordIndex = 0; stepIndex = 1;
+  wordsDone = new Array(CORE_WORDS.length).fill(false);
+  wordStatus = {};
+  matchIndex = 0; matchCorrect = 0; matchWrong = 0;
+  matchPairs = shuffle(MATCH_PAIRS.map(p => ({...p, matched: false})));
+  listenIndex = 0; listenCorrect = 0; listenWrong = 0;
+  listenRounds = shuffle(LISTEN_POOL);
+  fbIndex = 0; fbScore = 0; fbWrong = 0;
+  readingIndex = 0; readingCorrect = 0; readingWrong = 0;
+  spIndex = 0; spScore = 0; spWrong = 0;
+  renderStepper();
+  setupMatch();
+  setupListening();
+  setupFillBlank();
+  setupReading();
+  setupSpeech();
+  goToPhase(1);
+}
+
+function retryFailedWords(){
+  const failed = [];
+  CORE_WORDS.forEach((item, i)=>{
+    const status = wordStatus[item.word] || { correct:0, wrong:0 };
+    if(wordsDone[i] && status.wrong > 0) failed.push(i);
+  });
+  if(failed.length === 0){ alert('🎉 No missed words. Excellent!'); return; }
+  wordsDone = wordsDone.map((done, i) => {
+    if(failed.includes(i)){
+      wordStatus[CORE_WORDS[i].word] = { correct:0, wrong:0 };
+      return false;
+    }
+    return done;
+  });
+  wordIndex = failed[0] || 0;
+  stepIndex = 1;
+  renderStepper();
+  goToPhase(1);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildWordDots();
+renderStepper();
+setupMatch();
+setupListening();
+setupFillBlank();
+setupReading();
+setupSpeech();
+goToPhase(1);
+
+setTimeout(()=>{ if('speechSynthesis' in window) window.speechSynthesis.getVoices(); }, 500);
+</script>
+</body>
+</html>
